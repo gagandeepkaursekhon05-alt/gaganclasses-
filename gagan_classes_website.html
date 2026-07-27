@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAGAN Classes | Premier IELTS, PTE & Spoken English Institute</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================================================
+           1. CSS VARIABLES & THEMING
+           ========================================================================== */
+        :root {
+            /* Dark Theme Variables (Default) */
+            --bg-main: #0B1120;
+            --bg-secondary: #131C31;
+            --bg-card: #1A2642;
+            --bg-card-hover: #223256;
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --text-muted: #64748B;
+            
+            --accent-orange: #FF6B35;
+            --accent-orange-hover: #E85520;
+            --accent-blue: #3B82F6;
+            --accent-blue-hover: #2563EB;
+            --accent-purple: #8B5CF6;
+            --accent-green: #10B981;
+            
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-focus: rgba(255, 107, 53, 0.5);
+            --card-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+            --glow-shadow: 0 0 25px rgba(255, 107, 53, 0.25);
+            --nav-bg: rgba(11, 17, 32, 0.85);
+            --modal-overlay: rgba(5, 8, 16, 0.85);
+        }
+
+        .light-theme {
+            /* Light Theme Variables */
+            --bg-main: #F8FAFC;
+            --bg-secondary: #EDF2F7;
+            --bg-card: #FFFFFF;
+            --bg-card-hover: #F1F5F9;
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --text-muted: #94A3B8;
+            
+            --accent-orange: #FF6B35;
+            --accent-orange-hover: #E85520;
+            --accent-blue: #2563EB;
+            --accent-blue-hover: #1D4ED8;
+            --accent-purple: #7C3AED;
+            --accent-green: #059669;
+            
+            --border-color: rgba(0, 0, 0, 0.08);
+            --border-focus: rgba(255, 107, 53, 0.4);
+            --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
+            --glow-shadow: 0 10px 25px rgba(255, 107, 53, 0.15);
+            --nav-bg: rgba(248, 250, 252, 0.88);
+            --modal-overlay: rgba(15, 23, 42, 0.6);
+        }
+
+        /* ==========================================================================
+           2. GLOBAL & RESET STYLES
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--accent-orange) 0%, #FFA07A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-center { text-align: center; }
+        .flex-center { display: flex; align-items: center; justify-content: center; }
+
+        /* ==========================================================================
+           3. BUTTONS & UI ELEMENTS
+           ========================================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            outline: none;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--accent-orange);
+            color: #FFFFFF !important;
+            box-shadow: 0 4px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-orange-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.45);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-orange);
+            color: var(--accent-orange);
+            transform: translateY(-3px);
+            background: rgba(255, 107, 53, 0.05);
+        }
+
+        .btn-sm {
+            padding: 10px 18px;
+            font-size: 14px;
+            border-radius: 8px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            background: rgba(255, 107, 53, 0.12);
+            color: var(--accent-orange);
+            border: 1px solid rgba(255, 107, 53, 0.25);
+            margin-bottom: 16px;
+        }
+
+        .section-header {
+            max-width: 680px;
+            margin: 0 auto 60px auto;
+        }
+
+        .section-title {
+            font-size: 38px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 16px;
+            line-height: 1.25;
+        }
+
+        .section-subtitle {
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+
+        /* ==========================================================================
+           4. NAVIGATION BAR
+           ========================================================================== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--nav-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 18px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .brand-logo i {
+            color: var(--accent-orange);
+            font-size: 28px;
+            background: rgba(255, 107, 53, 0.15);
+            padding: 10px;
+            border-radius: 12px;
+        }
+
+        .brand-logo span {
+            color: var(--accent-orange);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-link {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            position: relative;
+            padding: 6px 0;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--text-primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--accent-orange);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .theme-toggle-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .theme-toggle-btn:hover {
+            border-color: var(--accent-orange);
+            color: var(--accent-orange);
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 24px;
+            color: var(--text-primary);
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        /* ==========================================================================
+           5. HERO SECTION
+           ========================================================================== */
+        .hero {
+            padding-top: 160px;
+            padding-bottom: 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,107,53,0.12) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-title {
+            font-size: 54px;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        .hero-desc {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 36px;
+            max-width: 560px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 32px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .stat-item h3 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--accent-orange);
+        }
+
+        .stat-item p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Hero Graphic Frame */
+        .hero-media {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .main-hero-img-wrapper {
+            position: relative;
+            border-radius: 30px;
+            padding: 12px;
+            background: linear-gradient(135deg, rgba(255,107,53,0.3) 0%, rgba(59,130,246,0.1) 100%);
+            box-shadow: var(--card-shadow);
+        }
+
+        .main-hero-img {
+            width: 100%;
+            max-width: 460px;
+            height: 520px;
+            object-fit: cover;
+            border-radius: 22px;
+            display: block;
+        }
+
+        /* Floating Cards */
+        .floating-badge-1 {
+            position: absolute;
+            top: 40px;
+            left: -30px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 16px 20px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: var(--card-shadow);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .floating-badge-2 {
+            position: absolute;
+            bottom: 40px;
+            right: -20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 16px 20px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: var(--card-shadow);
+            animation: float 4s ease-in-out infinite 2s;
+        }
+
+        .badge-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: rgba(255, 107, 53, 0.15);
+            color: var(--accent-orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* ==========================================================================
+           6. HIGHLIGHT CARDS / FEATURES SECTION
+           ========================================================================== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 36px 28px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-orange);
+            background: var(--bg-card-hover);
+        }
+
+        .feature-icon-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 14px;
+            background: rgba(255, 107, 53, 0.12);
+            color: var(--accent-orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 24px;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .feature-link {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--accent-orange);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .feature-link i {
+            transition: transform 0.2s;
+        }
+
+        .feature-link:hover i {
+            transform: translateX(4px);
+        }
+
+        /* ==========================================================================
+           7. COURSES SECTION
+           ========================================================================== */
+        .courses-section {
+            background: var(--bg-secondary);
+        }
+
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 48px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 24px;
+            border-radius: 50px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background: var(--accent-orange);
+            color: #FFFFFF;
+            border-color: var(--accent-orange);
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .course-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--card-shadow);
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 107, 53, 0.4);
+        }
+
+        .course-thumb {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .course-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .course-card:hover .course-thumb img {
+            transform: scale(1.08);
+        }
+
+        .course-tag {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: var(--bg-main);
+            color: var(--accent-orange);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid var(--border-color);
+        }
+
+        .course-body {
+            padding: 24px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .course-meta i {
+            color: var(--accent-orange);
+        }
+
+        .course-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .course-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .course-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 18px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .course-price {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--accent-orange);
+        }
+
+        /* ==========================================================================
+           8. ABOUT & METHODOLOGY SECTION
+           ========================================================================== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-media {
+            position: relative;
+        }
+
+        .about-img {
+            width: 100%;
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+        }
+
+        .experience-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--accent-orange);
+            color: #FFF;
+            padding: 24px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+        }
+
+        .experience-badge h2 {
+            font-size: 32px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .experience-badge p {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .about-list {
+            margin: 24px 0 36px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .about-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .about-item-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        /* ==========================================================================
+           9. INTERACTIVE SCORE / PREP CALCULATOR WIDGET
+           ========================================================================== */
+        .calculator-card {
+            background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .calc-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .form-control {
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            padding: 14px 18px;
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 15px;
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-orange);
+        }
+
+        .calc-result-box {
+            background: rgba(255, 107, 53, 0.08);
+            border: 1px dashed var(--accent-orange);
+            border-radius: 20px;
+            padding: 32px;
+            text-align: center;
+        }
+
+        .calc-score-val {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--accent-orange);
+            margin: 10px 0;
+        }
+
+        /* ==========================================================================
+           10. TESTIMONIALS / RESULTS
+           ========================================================================== */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+        }
+
+        .testimonial-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 32px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--card-shadow);
+        }
+
+        .student-profile {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .student-avatar {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-orange);
+        }
+
+        .student-info h4 {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .student-info p {
+            font-size: 13px;
+            color: var(--accent-orange);
+            font-weight: 600;
+        }
+
+        .score-pill {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.12);
+            color: var(--accent-green);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 800;
+            margin-top: 4px;
+        }
+
+        /* ==========================================================================
+           11. FAQ SECTION (ACCORDION)
+           ========================================================================== */
+        .faq-accordion {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .faq-header {
+            padding: 20px 24px;
+            font-size: 17px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .faq-header i {
+            color: var(--accent-orange);
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-header i {
+            transform: rotate(180deg);
+        }
+
+        .faq-body {
+            padding: 0 24px 20px 24px;
+            font-size: 15px;
+            color: var(--text-secondary);
+            display: none;
+        }
+
+        .faq-item.active .faq-body {
+            display: block;
+        }
+
+        /* ==========================================================================
+           12. CONTACT & LOCATION SECTION
+           ========================================================================== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .contact-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 16px;
+        }
+
+        .contact-card i {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(255, 107, 53, 0.12);
+            color: var(--accent-orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .contact-form-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--card-shadow);
+        }
+
+        /* ==========================================================================
+           13. FOOTER
+           ========================================================================== */
+        footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 70px 0 30px 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin: 16px 0;
+            max-width: 300px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .social-btn:hover {
+            background: var(--accent-orange);
+            color: #FFF;
+            border-color: var(--accent-orange);
+        }
+
+        .footer-col h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-orange);
+        }
+
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================================================
+           14. MODALS (INTERACTIVE POPUPS)
+           ========================================================================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--modal-overlay);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 40px;
+            width: 100%;
+            max-width: 520px;
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-overlay.active .modal-box {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 22px;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .modal-close:hover {
+            color: var(--accent-orange);
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1024px) {
+            .hero-grid, .about-grid, .calc-grid, .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .hero-title { font-size: 42px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 75px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 75px);
+                background: var(--bg-main);
+                flex-direction: column;
+                justify-content: center;
+                transition: left 0.3s ease;
+            }
+            .nav-menu.active { left: 0; }
+            .mobile-toggle { display: block; }
+            .hero-stats { flex-wrap: wrap; gap: 20px; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .floating-badge-1, .floating-badge-2 { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================================================
+         NAVIGATION BAR
+         ========================================================================== -->
+    <nav>
+        <div class="container nav-container">
+            <a href="#home" class="brand-logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <div>GAGAN <span>Classes</span></div>
+            </a>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#courses" class="nav-link">Courses</a></li>
+                <li><a href="#about" class="nav-link">About Us</a></li>
+                <li><a href="#calculator" class="nav-link">Band Estimator</a></li>
+                <li><a href="#results" class="nav-link">Results</a></li>
+                <li><a href="#faq" class="nav-link">FAQ</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+
+            <div class="nav-controls">
+                <button class="theme-toggle-btn" id="theme-toggle" title="Toggle Light/Dark Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <a href="#contact" onclick="openDemoModal()" class="btn btn-primary btn-sm">Book Free Demo</a>
+                <button class="mobile-toggle" id="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==========================================================================
+         HERO SECTION
+         ========================================================================== -->
+    <section class="hero" id="home">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="badge"><i class="fa-solid fa-bolt"></i> #1 Rated Institute for Study & Work Abroad</span>
+                <h1 class="hero-title">A Better Learning Journey <span class="text-gradient">Starts Here</span></h1>
+                <p class="hero-desc">Achieve your dream IELTS band or PTE score with India’s top certified trainers. Personalized coaching, daily speaking drills, and guaranteed score improvement.</p>
+                
+                <div class="hero-cta">
+                    <button onclick="openDemoModal()" class="btn btn-primary">Book Free Demo Class <i class="fa-solid fa-arrow-right"></i></button>
+                    <a href="#courses" class="btn btn-secondary">Explore All Courses <i class="fa-solid fa-compass"></i></a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3>5,000+</h3>
+                        <p>Successful Alumni</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>98.4%</h3>
+                        <p>Target Score Rate</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>8.5</h3>
+                        <p>Highest IELTS Band</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-media">
+                <div class="main-hero-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="GAGAN Classes Students" class="main-hero-img">
+                </div>
+
+                <!-- Floating Badge 1 -->
+                <div class="floating-badge-1">
+                    <div class="badge-icon"><i class="fa-solid fa-award"></i></div>
+                    <div>
+                        <h4 style="font-size:14px; font-weight:700;">Official Test Center</h4>
+                        <p style="font-size:12px; color:var(--text-secondary);">IELTS & PTE Mock Lab</p>
+                    </div>
+                </div>
+
+                <!-- Floating Badge 2 -->
+                <div class="floating-badge-2">
+                    <div class="badge-icon" style="background:rgba(16,185,129,0.15); color:var(--accent-green);"><i class="fa-solid fa-circle-check"></i></div>
+                    <div>
+                        <h4 style="font-size:14px; font-weight:700;">Visa Success</h4>
+                        <p style="font-size:12px; color:var(--text-secondary);">99% Visa Approval Rate</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         HIGHLIGHT FEATURES SECTION
+         ========================================================================== -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon-box"><i class="fa-solid fa-user-tie"></i></div>
+                    <h3>Certified Master Trainers</h3>
+                    <p>Learn directly from certified experts with over 10+ years of teaching experience and proven scoring blueprints.</p>
+                    <a class="feature-link" onclick="openDemoModal()">Learn More <i class="fa-solid fa-chevron-right"></i></a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon-box" style="background:rgba(59,130,246,0.15); color:var(--accent-blue);"><i class="fa-solid fa-laptop-code"></i></div>
+                    <h3>AI-Powered PTE & Mock Lab</h3>
+                    <p>Practice on our real-exam replica software with instant AI scoring for speaking, writing, and pronunciation.</p>
+                    <a class="feature-link" onclick="openDemoModal()">Try Mock Test <i class="fa-solid fa-chevron-right"></i></a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon-box" style="background:rgba(139,92,246,0.15); color:var(--accent-purple);"><i class="fa-solid fa-comments"></i></div>
+                    <h3>1-on-1 Daily Speaking Drills</h3>
+                    <p>Overcome hesitation with dedicated 1-on-1 daily speaking sessions designed to build natural fluency.</p>
+                    <a class="feature-link" onclick="openDemoModal()">Book Session <i class="fa-solid fa-chevron-right"></i></a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon-box" style="background:rgba(16,185,129,0.15); color:var(--accent-green);"><i class="fa-solid fa-clock"></i></div>
+                    <h3>Flexible Batch Timings</h3>
+                    <p>Morning, Evening, and Weekend batches tailored for university students and working professionals.</p>
+                    <a class="feature-link" onclick="openDemoModal()">Check Schedule <i class="fa-solid fa-chevron-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         COURSES SECTION
+         ========================================================================== -->
+    <section class="section-padding courses-section" id="courses">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="badge">Master Class Offerings</span>
+                <h2 class="section-title">Explore Our Premium Programs</h2>
+                <p class="section-subtitle">Tailored curriculum built to help you master language proficiency and achieve top percentile scores.</p>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="filter-tabs">
+                <button class="tab-btn active" onclick="filterCourses('all')">All Courses</button>
+                <button class="tab-btn" onclick="filterCourses('ielts')">IELTS Preparation</button>
+                <button class="tab-btn" onclick="filterCourses('pte')">PTE Academic</button>
+                <button class="tab-btn" onclick="filterCourses('spoken')">Spoken English</button>
+            </div>
+
+            <!-- Courses Grid -->
+            <div class="courses-grid">
+                <!-- Course 1 -->
+                <div class="course-card" data-category="ielts">
+                    <div class="course-thumb">
+                        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80" alt="IELTS Academic">
+                        <span class="course-tag">IELTS Academic</span>
+                    </div>
+                    <div class="course-body">
+                        <div class="course-meta">
+                            <span><i class="fa-regular fa-clock"></i> 4 to 8 Weeks</span>
+                            <span><i class="fa-regular fa-user"></i> Max 12 Students</span>
+                        </div>
+                        <h3 class="course-title">IELTS Academic Mastery Program</h3>
+                        <p class="course-desc">Comprehensive training in Listening, Reading, Writing, and Speaking with daily mock tests and writing evaluation.</p>
+                        <div class="course-footer">
+                            <span class="course-price">Target 7.5+ Band</span>
+                            <button onclick="openCourseModal('IELTS Academic Mastery Program')" class="btn btn-secondary btn-sm">Course Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="course-card" data-category="pte">
+                    <div class="course-thumb">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80" alt="PTE Preparation">
+                        <span class="course-tag">PTE Academic</span>
+                    </div>
+                    <div class="course-body">
+                        <div class="course-meta">
+                            <span><i class="fa-regular fa-clock"></i> 3 to 6 Weeks</span>
+                            <span><i class="fa-solid fa-desktop"></i> AI Lab Access</span>
+                        </div>
+                        <h3 class="course-title">PTE 79+ Score Booster</h3>
+                        <p class="course-desc">Master computer-based test strategies, template usage, pronunciation algorithms, and full-length exam simulations.</p>
+                        <div class="course-footer">
+                            <span class="course-price">Target 79+ Score</span>
+                            <button onclick="openCourseModal('PTE 79+ Score Booster')" class="btn btn-secondary btn-sm">Course Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="course-card" data-category="spoken">
+                    <div class="course-thumb">
+                        <img src="https://images.unsplash.com/photo-1577980888576-4ba53bb1c4af?auto=format&fit=crop&w=600&q=80" alt="Spoken English">
+                        <span class="course-tag">Spoken English</span>
+                    </div>
+                    <div class="course-body">
+                        <div class="course-meta">
+                            <span><i class="fa-regular fa-clock"></i> 2 Months</span>
+                            <span><i class="fa-solid fa-comments"></i> Live Group Practice</span>
+                        </div>
+                        <h3 class="course-title">Advanced Spoken English & Accent Neutralization</h3>
+                        <p class="course-desc">Build confidence, vocabulary, public speaking skills, and flawless accent neutralization for international communication.</p>
+                        <div class="course-footer">
+                            <span class="course-price">Fluency Guaranteed</span>
+                            <button onclick="openCourseModal('Advanced Spoken English')" class="btn btn-secondary btn-sm">Course Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 4 -->
+                <div class="course-card" data-category="ielts">
+                    <div class="course-thumb">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80" alt="IELTS General">
+                        <span class="course-tag">IELTS General</span>
+                    </div>
+                    <div class="course-body">
+                        <div class="course-meta">
+                            <span><i class="fa-regular fa-clock"></i> 4 Weeks</span>
+                            <span><i class="fa-solid fa-passport"></i> PR & Work Visa Focus</span>
+                        </div>
+                        <h3 class="course-title">IELTS General Training for Immigration</h3>
+                        <p class="course-desc">Specialized preparation for Express Entry, Canada PR, Australia Work Visas with letter and essay correction modules.</p>
+                        <div class="course-footer">
+                            <span class="course-price">Target CLB 9+</span>
+                            <button onclick="openCourseModal('IELTS General Training')" class="btn btn-secondary btn-sm">Course Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         ABOUT US SECTION
+         ========================================================================== -->
+    <section class="section-padding" id="about">
+        <div class="container about-grid">
+            <div class="about-media">
+                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80" alt="GAGAN Classes Instructor" class="about-img">
+                <div class="experience-badge">
+                    <h2>10+</h2>
+                    <p>Years Excellence</p>
+                </div>
+            </div>
+
+            <div class="about-content">
+                <span class="badge">Why GAGAN Classes</span>
+                <h2 class="section-title">Creating A Lifelong Learning Community</h2>
+                <p style="color:var(--text-secondary); margin-bottom:20px;">Founded with a vision to deliver world-class language and test prep coaching, GAGAN Classes has empowered thousands of aspirants to conquer global entrance tests and study in top foreign universities.</p>
+
+                <div class="about-list">
+                    <div class="about-item">
+                        <div class="about-item-icon"><i class="fa-solid fa-check"></i></div>
+                        <div>
+                            <h4 style="font-size:16px; font-weight:700;">Customized Study Plans</h4>
+                            <p style="font-size:14px; color:var(--text-secondary);">We diagnose individual weaknesses and craft personalized daily practice schedules.</p>
+                        </div>
+                    </div>
+
+                    <div class="about-item">
+                        <div class="about-item-icon"><i class="fa-solid fa-check"></i></div>
+                        <div>
+                            <h4 style="font-size:16px; font-weight:700;">Real Exam Simulations</h4>
+                            <p style="font-size:14px; color:var(--text-secondary);">Weekly mock exams with detailed band score breakdowns and diagnostic reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="about-item">
+                        <div class="about-item-icon"><i class="fa-solid fa-check"></i></div>
+                        <div>
+                            <h4 style="font-size:16px; font-weight:700;">End-to-End Visa Assistance</h4>
+                            <p style="font-size:14px; color:var(--text-secondary);">Free counseling and guidance for study visas in Canada, UK, Australia & USA.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="openDemoModal()" class="btn btn-primary">Book Consultation <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         INTERACTIVE SCORE ESTIMATOR WIDGET
+         ========================================================================== -->
+    <section class="section-padding" id="calculator" style="background:var(--bg-secondary);">
+        <div class="container">
+            <div class="calculator-card">
+                <div class="calc-grid">
+                    <div>
+                        <span class="badge"><i class="fa-solid fa-calculator"></i> Score Estimator</span>
+                        <h2 style="font-size:32px; font-weight:800; margin-bottom:16px;">Calculate Your Prep Timeline</h2>
+                        <p style="color:var(--text-secondary); margin-bottom:24px;">Select your current level and target band/score to estimate the required duration for your preparation.</p>
+
+                        <div class="calc-form">
+                            <div class="form-group">
+                                <label>Target Exam</label>
+                                <select id="calc-exam" class="form-control" onchange="calculateScore()">
+                                    <option value="ielts">IELTS Academic / General</option>
+                                    <option value="pte">PTE Academic</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Current English Level</label>
+                                <select id="calc-level" class="form-control" onchange="calculateScore()">
+                                    <option value="beginner">Beginner (Basic English)</option>
+                                    <option value="intermediate" selected>Intermediate (Average English)</option>
+                                    <option value="advanced">Advanced (Good Command)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Target Score / Band</label>
+                                <select id="calc-target" class="form-control" onchange="calculateScore()">
+                                    <option value="7">IELTS 7.0 Band / PTE 65</option>
+                                    <option value="8" selected>IELTS 8.0 Band / PTE 79+</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="calc-result-box">
+                        <i class="fa-solid fa-clock-rotate-left" style="font-size:36px; color:var(--accent-orange);"></i>
+                        <p style="font-size:14px; font-weight:700; text-transform:uppercase; color:var(--text-secondary); margin-top:12px;">Recommended Preparation Time</p>
+                        <div class="calc-score-val" id="calc-result">4 to 6 Weeks</div>
+                        <p style="font-size:14px; color:var(--text-secondary); margin-bottom:20px;">Includes Daily Live Coaching, Mock Tests & 1-on-1 Speaking Practice.</p>
+                        <button onclick="openDemoModal()" class="btn btn-primary btn-sm">Claim Customized Study Plan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         RESULTS & TESTIMONIALS SECTION
+         ========================================================================== -->
+    <section class="section-padding" id="results">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="badge">Student Success Stories</span>
+                <h2 class="section-title">High Band Results Speak For Us</h2>
+                <p class="section-subtitle">Read real feedback from students who cleared their exams on the first attempt with GAGAN Classes.</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <!-- Story 1 -->
+                <div class="testimonial-card">
+                    <p style="color:var(--text-secondary); font-style:italic; margin-bottom:20px;">"I was struggling with IELTS Writing for 2 attempts. GAGAN Classes taught me exact essay structures and vocabulary templates. Jumped from 6.0 to 7.5 in Writing!"</p>
+                    <div class="student-profile">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="Navneet Kaur" class="student-avatar">
+                        <div class="student-info">
+                            <h4>Navneet Kaur</h4>
+                            <p>Study Visa in Canada</p>
+                            <span class="score-pill">IELTS 8.0 Overall</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story 2 -->
+                <div class="testimonial-card">
+                    <p style="color:var(--text-secondary); font-style:italic; margin-bottom:20px;">"The PTE AI lab simulator at GAGAN Classes is identical to the real Pearson test. Scoring 82 in PTE speaking was effortless thanks to daily practice!"</p>
+                    <div class="student-profile">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="Gurpreet Singh" class="student-avatar">
+                        <div class="student-info">
+                            <h4>Gurpreet Singh</h4>
+                            <p>PR Visa Australia</p>
+                            <span class="score-pill">PTE 82 Score</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story 3 -->
+                <div class="testimonial-card">
+                    <p style="color:var(--text-secondary); font-style:italic; margin-bottom:20px;">"I lacked confidence in English speaking. The personalized 1-on-1 daily sessions removed my hesitation completely. Highly recommended!"</p>
+                    <div class="student-profile">
+                        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80" alt="Harmanpreet Verma" class="student-avatar">
+                        <div class="student-info">
+                            <h4>Harmanpreet Verma</h4>
+                            <p>Spoken English Batch</p>
+                            <span class="score-pill">Fluent Communicator</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         FAQ SECTION
+         ========================================================================== -->
+    <section class="section-padding" id="faq" style="background:var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="badge">Got Questions?</span>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="faq-accordion">
+                <div class="faq-item active">
+                    <div class="faq-header" onclick="toggleFaq(this)">
+                        <span>Do you offer online classes as well as offline classroom sessions?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-body">
+                        Yes! We provide both interactive live online classes with full digital portal access as well as offline classroom training with computer labs.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaq(this)">
+                        <span>What is the duration of the IELTS and PTE courses?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-body">
+                        Our standard regular batches run for 4 to 8 weeks. We also offer 2-week express crash courses for students with upcoming test dates.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaq(this)">
+                        <span>Can I take a free demo class before joining?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-body">
+                        Absolutely! We offer a 100% free demo session where you can experience our teaching methodology, meet the trainers, and evaluate our AI practice portal.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaq(this)">
+                        <span>How do you conduct 1-on-1 Speaking sessions?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-body">
+                        Every student gets a dedicated 15-minute 1-on-1 daily interview slot with a senior evaluator to mimic the real IELTS / PTE speaking assessment environment.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         CONTACT & REGISTRATION SECTION
+         ========================================================================== -->
+    <section class="section-padding" id="contact">
+        <div class="container contact-grid">
+            <div class="contact-info">
+                <span class="badge">Get In Touch</span>
+                <h2 style="font-size:36px; font-weight:800;">Visit Our Campus or Send Us A Message</h2>
+                <p style="color:var(--text-secondary);">Start your journey today. Fill out the form or reach out directly to book your free demo session.</p>
+
+                <div class="contact-card">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <h4 style="font-size:16px; font-weight:700;">Campus Location</h4>
+                        <p style="font-size:14px; color:var(--text-secondary);">GAGAN Classes Building, GT Road, Near University Circle, Punjab, India</p>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <h4 style="font-size:16px; font-weight:700;">Call / WhatsApp</h4>
+                        <p style="font-size:14px; color:var(--text-secondary);">+91 98765 43210 / +91 98765 01234</p>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <i class="fa-solid fa-envelope"></i>
+                    <div>
+                        <h4 style="font-size:16px; font-weight:700;">Email Support</h4>
+                        <p style="font-size:14px; color:var(--text-secondary);">info@gaganclasses.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="contact-form-container">
+                <h3 style="font-size:24px; font-weight:800; margin-bottom:20px;">Book Your Free Demo Session</h3>
+                <form id="contact-form" onsubmit="handleFormSubmit(event)">
+                    <div class="form-group" style="margin-bottom:16px;">
+                        <label>Your Full Name</label>
+                        <input type="text" class="form-control" placeholder="e.g. Rahul Sharma" required>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom:16px;">
+                        <label>Phone / WhatsApp Number</label>
+                        <input type="tel" class="form-control" placeholder="e.g. +91 9876543210" required>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom:16px;">
+                        <label>Course Interested In</label>
+                        <select class="form-control" required>
+                            <option value="">Select Course</option>
+                            <option value="IELTS Academic">IELTS Academic</option>
+                            <option value="IELTS General">IELTS General</option>
+                            <option value="PTE Preparation">PTE Academic</option>
+                            <option value="Spoken English">Spoken English</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom:24px;">
+                        <label>Preferred Learning Mode</label>
+                        <select class="form-control">
+                            <option value="Offline Campus">Offline Campus Classroom</option>
+                            <option value="Online Live">Online Live Interactive</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Reserve My Free Seat <i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         FOOTER
+         ========================================================================== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#home" class="brand-logo">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <div>GAGAN <span>Classes</span></div>
+                    </a>
+                    <p>Empowering students to achieve world-class language scores and unlock career opportunities globally.</p>
+                    <div class="social-links">
+                        <a href="https://facebook.com" target="_blank" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://instagram.com" target="_blank" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://youtube.com" target="_blank" class="social-btn"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="https://whatsapp.com" target="_blank" class="social-btn"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="#home">Home</a>
+                        <a href="#courses">Courses</a>
+                        <a href="#about">About Us</a>
+                        <a href="#calculator">Score Calculator</a>
+                        <a href="#results">Results</a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Our Programs</h4>
+                    <div class="footer-links">
+                        <a href="#courses">IELTS Academic</a>
+                        <a href="#courses">IELTS General</a>
+                        <a href="#courses">PTE Prep</a>
+                        <a href="#courses">Spoken English</a>
+                        <a href="#courses">Interview Coaching</a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Operating Hours</h4>
+                    <p style="font-size:14px; color:var(--text-secondary); margin-bottom:8px;">Monday - Saturday:</p>
+                    <p style="font-size:14px; font-weight:700; color:var(--accent-orange); margin-bottom:16px;">7:00 AM - 8:00 PM</p>
+                    <p style="font-size:14px; color:var(--text-secondary); margin-bottom:8px;">Sunday:</p>
+                    <p style="font-size:14px; font-weight:700; color:var(--text-primary);">Special Mock Tests Only</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 GAGAN Classes. All Rights Reserved. Crafted with Precision.</p>
+                <div style="display:flex; gap:20px;">
+                    <a href="#home" style="color:var(--text-muted);">Privacy Policy</a>
+                    <a href="#home" style="color:var(--text-muted);">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+         MODAL DIALOGS
+         ========================================================================== -->
+    <!-- Demo / Registration Modal -->
+    <div class="modal-overlay" id="demo-modal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('demo-modal')"><i class="fa-solid fa-xmark"></i></button>
+            <h3 style="font-size:24px; font-weight:800; margin-bottom:8px;">Book Your Free Demo Class</h3>
+            <p style="font-size:14px; color:var(--text-secondary); margin-bottom:20px;">Experience our interactive teaching method live.</p>
+            
+            <form onsubmit="handleModalFormSubmit(event)">
+                <div class="form-group" style="margin-bottom:14px;">
+                    <label>Full Name</label>
+                    <input type="text" class="form-control" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group" style="margin-bottom:14px;">
+                    <label>Phone Number</label>
+                    <input type="tel" class="form-control" placeholder="Enter your mobile number" required>
+                </div>
+                <div class="form-group" style="margin-bottom:20px;">
+                    <label>Select Course</label>
+                    <select class="form-control" required>
+                        <option value="IELTS">IELTS Preparation</option>
+                        <option value="PTE">PTE Academic</option>
+                        <option value="Spoken English">Spoken English</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Confirm Demo Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Course Info Modal -->
+    <div class="modal-overlay" id="course-modal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('course-modal')"><i class="fa-solid fa-xmark"></i></button>
+            <span class="badge">Program Overview</span>
+            <h3 id="modal-course-title" style="font-size:22px; font-weight:800; margin-bottom:12px;">Course Title</h3>
+            <p style="font-size:14px; color:var(--text-secondary); margin-bottom:20px;">This course includes daily live classes, full length mock exams, official Cambridge/Pearson study materials, and 1-on-1 speaking interview sessions.</p>
+            <button onclick="closeModal('course-modal'); openDemoModal();" class="btn btn-primary" style="width:100%;">Enroll / Book Demo Now</button>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="success-modal">
+        <div class="modal-box text-center">
+            <button class="modal-close" onclick="closeModal('success-modal')"><i class="fa-solid fa-xmark"></i></button>
+            <div style="width:60px; height:60px; border-radius:50%; background:rgba(16,185,129,0.15); color:var(--accent-green); display:flex; align-items:center; justify-content:center; font-size:30px; margin:0 auto 16px auto;">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 style="font-size:22px; font-weight:800; margin-bottom:8px;">Booking Confirmed!</h3>
+            <p style="font-size:14px; color:var(--text-secondary); margin-bottom:24px;">Thank you for registering. Our academic counselor will call you shortly with your demo class details and schedule.</p>
+            <button onclick="closeModal('success-modal')" class="btn btn-primary btn-sm">Got It, Thanks!</button>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         JAVASCRIPT LOGIC
+         ========================================================================== -->
+    <script>
+        // 1. Theme Toggling (Dark / Light)
+        const themeBtn = document.getElementById('theme-toggle');
+        const themeIcon = themeBtn.querySelector('i');
+        
+        themeBtn.addEventListener('click', () => {
+            document.body.classList.toggle('light-theme');
+            if (document.body.classList.contains('light-theme')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+        });
+
+        // 2. Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navMenu = document.getElementById('nav-menu');
+
+        mobileToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // 3. Course Filter Tabs
+        function filterCourses(category) {
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const courses = document.querySelectorAll('.course-card');
+            courses.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 4. Score Estimator Calculation
+        function calculateScore() {
+            const exam = document.getElementById('calc-exam').value;
+            const level = document.getElementById('calc-level').value;
+            const target = document.getElementById('calc-target').value;
+            const resultBox = document.getElementById('calc-result');
+
+            if (level === 'beginner') {
+                resultBox.innerText = '8 to 12 Weeks';
+            } else if (level === 'intermediate') {
+                resultBox.innerText = target === '8' ? '5 to 6 Weeks' : '3 to 4 Weeks';
+            } else {
+                resultBox.innerText = '2 to 3 Weeks';
+            }
+        }
+
+        // 5. FAQ Accordion
+        function toggleFaq(header) {
+            const item = header.parentElement;
+            const isActive = item.classList.contains('active');
+            
+            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+            
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        }
+
+        // 6. Modals Logic
+        function openDemoModal() {
+            document.getElementById('demo-modal').classList.add('active');
+        }
+
+        function openCourseModal(title) {
+            document.getElementById('modal-course-title').innerText = title;
+            document.getElementById('course-modal').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            document.getElementById('success-modal').classList.add('active');
+            event.target.reset();
+        }
+
+        function handleModalFormSubmit(event) {
+            event.preventDefault();
+            closeModal('demo-modal');
+            document.getElementById('success-modal').classList.add('active');
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>
